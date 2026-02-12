@@ -1,0 +1,22 @@
+title: EcoGlow Stoves
+email: contact@ecoglow.com
+description: >- # this means to ignore newlines until "baseurl:"
+  Maximize output, minimize smoke. EcoGlow reduces smoke by 80% 
+  and saves you money on charcoal.
+baseurl: "" # the subpath of your site, e.g. /blog
+url: "https://yourusername.github.io" # the base hostname & protocol for your site
+twitter_username: ecoglow
+github_username:  ecoglow
+
+# Build settings
+markdown: kramdown
+theme: minima # We will override this with custom CSS later, but this keeps it building
+plugins:
+  - jekyll-seo-tag
+  - jekyll-feed
+
+# Exclude these from the build
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - node_modules

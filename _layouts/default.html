@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ page.title }} | EcoGlow</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        h1, h2, h3, h4, h5, h6 { font-family: 'Montserrat', sans-serif; }
+        body { font-family: 'Open Sans', sans-serif; }
+        .hero-bg {
+            /* I fixed the typo and removed the weird square characters */
+            background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('{{ page.hero_image }}');
+            background-size: cover;
+            background-position: center;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <nav class="bg-white shadow-md fixed w-full z-50">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-green-700 tracking-tighter">EcoGlow</a>
+            <div class="hidden md:flex space-x-8 text-sm font-semibold text-gray-600">
+                <a href="#about" class="hover:text-green-600">About</a>
+                <a href="#impact" class="hover:text-green-600">Impact</a>
+                <a href="#distributors" class="hover:text-green-600">Distributors</a>
+                <a href="https://wa.me/254700000000" class="bg-green-600 text-white px-5 py-2 rounded-full hover:bg-green-700 transition">Buy Now</a>
+            </div>
+        </div>
+    </nav>
+
+    {{ content }}
+
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-6 grid md:grid-cols-3 gap-8">
+            <div>
+                <h3 class="text-xl font-bold mb-4">EcoGlow</h3>
+                <p class="text-gray-400 text-sm">Empowering African kitchens with clean, efficient energy. Backed by Chen's Investment Group.</p>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4">Quick Links</h4>
+                <ul class="text-sm text-gray-400 space-y-2">
+                    <li><a href="#" class="hover:text-white">Home</a></li>
+                    <li><a href="#distributors" class="hover:text-white">Become a Distributor</a></li>
+                    <li><a href="#" class="hover:text-white">Support</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4">Contact</h4>
+                <p class="text-gray-400 text-sm">Nairobi, Kenya</p>
+                <a href="mailto:contact@ecoglow.com" class="text-green-400 text-sm">contact@ecoglow.com</a>
+            </div>
+        </div>
+        <div class="text-center text-gray-600 text-xs mt-12">
+            &copy; 2026 EcoGlow Stoves. All rights reserved.
+        </div>
+    </footer>
+
+</body>
+</html>

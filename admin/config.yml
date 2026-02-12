@@ -1,0 +1,49 @@
+backend:
+  name: git-gateway
+  branch: main # Branch to update (usually master or main)
+
+media_folder: "assets/img/uploads" # Where images go when Mr. X uploads them
+public_folder: "/assets/img/uploads"
+
+collections:
+  # 1. The Homepage (Singleton - One page only)
+  - name: "pages"
+    label: "Pages"
+    files:
+      - file: "index.md"
+        label: "Home Page"
+        name: "home"
+        fields:
+          - {label: "Hero Title", name: "hero_title", widget: "string"}
+          - {label: "Hero Subtitle", name: "hero_subtitle", widget: "text"}
+          - {label: "Hero Image", name: "hero_image", widget: "image"}
+          - {label: "Smoke Reduction %", name: "stats_smoke", widget: "string", default: "80%"}
+          - {label: "Fuel Efficiency", name: "stats_fuel", widget: "string", default: "2x"}
+          - {label: "About Section Text", name: "about_text", widget: "markdown"}
+          - {label: "Video Link (YouTube)", name: "video_url", widget: "string", required: false}
+
+  # 2. Distributor Requirements (Singleton - easy to update later)
+  - name: "distributor"
+    label: "Distributor Info"
+    files:
+      - file: "_data/distributor.yml"
+        label: "Distributor Requirements"
+        name: "distributor_reqs"
+        fields:
+          - {label: "Accepting Applications?", name: "is_open", widget: "boolean", default: true}
+          - {label: "Minimum Order Quantity", name: "moq", widget: "string", default: "To Be Announced"}
+          - {label: "Warehouse Requirement", name: "warehouse", widget: "string", default: "To Be Announced"}
+          - {label: "Distributor Contact Email", name: "contact_email", widget: "string"}
+
+  # 3. Blog/News (Folder - Can create multiple)
+  - name: "news"
+    label: "News & Updates"
+    folder: "_posts"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - {label: "Layout", name: "layout", widget: "hidden", default: "post"}
+      - {label: "Title", name: "title", widget: "string"}
+      - {label: "Publish Date", name: "date", widget: "datetime"}
+      - {label: "Featured Image", name: "thumbnail", widget: "image"}
+      - {label: "Body", name: "body", widget: "markdown"}
